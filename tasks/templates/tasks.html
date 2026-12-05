@@ -3,69 +3,64 @@
 <main class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 pb-3 border-bottom gap-3 animate__animated animate__fadeInDown" style="border-color: var(--border-soft) !important;">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 pb-3 border-bottom gap-3" style="border-color: var(--hv-border) !important;">
                 <div>
-                    <h1 class="h2 fw-bold mb-1" style="color: var(--text-main);">{{tipopagina}}</h1>
-                    <p class="small mb-0" style="color: var(--text-muted-fem);">Selecciona cualquier tarea para editarla, completarla o eliminarla</p>
+                    <p class="text-uppercase small fw-bold mb-1" style="color: var(--hv-crimson); letter-spacing: 0.8px;">tareas81</p>
+                    <h1 class="h2 fw-bold mb-0">{{tipopagina}}</h1>
                 </div>
-                <a href="/tasks/create/" class="btn btn-fem-primary rounded-pill px-4 fw-semibold">
-                    <i class="bi bi-plus-lg me-1"></i>Nueva tarea
+                <a href="/tasks/create/" class="btn btn-hv-primary px-4 py-2 fw-semibold">
+                    New Task
                 </a>
             </div>
 
             <div class="list-group list-group-flush">
                 {% for task in tasks %}
-                    <a class="list-group-item list-group-item-action task-item-card {% if task.important %}task-important{% endif %} p-4" href="{% url 'task_detail' task.id %}">
+                    <a class="list-group-item list-group-item-action task-row-card {% if task.important %}task-priority{% endif %} p-4" href="{% url 'task_detail' task.id %}">
                         <header class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
-                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <div class="d-flex align-items-center gap-2">
                                 {% if task.important %}
-                                    <h2 class="h5 fw-bold mb-0" style="color: var(--brand-primary-dark);">
-                                        <i class="bi bi-heart-fill me-1" style="color: #d63384;"></i>{{task.title}}
+                                    <h2 class="h5 fw-bold mb-0" style="color: var(--hv-crimson);">
+                                        {{task.title}}
                                     </h2>
-                                    <span class="badge rounded-pill px-3 py-1" style="background-color: var(--brand-blush); color: var(--brand-primary-dark);">
+                                    <span class="badge text-uppercase" style="background-color: var(--hv-crimson); color: #fff; border-radius: 2px;">
                                         Importante
                                     </span>
                                 {% else %}
-                                    <h2 class="h5 fw-bold mb-0" style="color: var(--text-main);">{{task.title}}</h2>
+                                    <h2 class="h5 fw-bold mb-0">{{task.title}}</h2>
                                 {% endif %}
                             </div>
 
-                            <span class="badge rounded-pill px-3 py-2 fw-medium" style="background-color: var(--brand-soft); color: var(--brand-primary-dark); border: 1px solid var(--border-soft);">
-                                <i class="bi bi-person-heart me-1"></i>{{task.user.username}}
+                            <span class="small fw-semibold" style="color: var(--hv-muted);">
+                                {{task.user.username}}
                             </span>
                         </header>
 
                         {% if task.description %}
-                            <p class="mb-3" style="color: var(--text-muted-fem);">{{task.description}}</p>
+                            <p class="mb-3" style="color: var(--hv-muted);">{{task.description}}</p>
                         {% endif %}
 
-                        <div class="d-flex flex-wrap justify-content-between align-items-center small pt-2 border-top" style="color: var(--text-muted-fem); border-color: #f5e8ef !important;">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center small pt-2 border-top" style="color: var(--hv-muted); border-color: #ECE7DE !important;">
                             <span>
                                 {% if task.important %}
-                                    <i class="bi bi-bookmark-star-fill me-1" style="color: var(--brand-primary);"></i>Prioridad alta
+                                    Prioridad alta
                                 {% else %}
-                                    <i class="bi bi-bookmark me-1"></i>Prioridad normal
+                                    Prioridad normal
                                 {% endif %}
                             </span>
 
                             {% if task.datecompleted %}
-                                <span class="text-success fw-semibold">
-                                    <i class="bi bi-check2-all me-1"></i>Completada: {{task.datecompleted|date:'M j Y:i'}}
+                                <span class="fw-semibold" style="color: var(--hv-ink);">
+                                    Completada: {{task.datecompleted|date:'M j Y:i'}}
                                 </span>
                             {% endif %}
                         </div>
                     </a>
                 {% empty %}
-                    <div class="card card-fem p-5 text-center animate__animated animate__fadeIn">
-                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 68px; height: 68px; background-color: var(--brand-blush); color: var(--brand-primary);">
-                            <i class="bi bi-journal-bookmark fs-2 icon-soft-float"></i>
-                        </div>
-                        <h3 class="h5 fw-bold" style="color: var(--text-main);">Aún no hay tareas por aquí</h3>
-                        <p class="small mb-4" style="color: var(--text-muted-fem);">Crea tu primera tarea en <strong>tareas81</strong> para empezar a organizar tu jornada.</p>
+                    <div class="card card-hv p-5 text-center animate__animated animate__fadeIn">
+                        <h3 class="h5 fw-bold mb-2">No hay registros en esta sección</h3>
+                        <p class="small mb-4" style="color: var(--hv-muted);">Cree una nueva tarea para comenzar el seguimiento en tareas81.</p>
                         <div>
-                            <a href="/tasks/create/" class="btn btn-fem-primary btn-sm rounded-pill px-4 py-2 fw-semibold">
-                                <i class="bi bi-plus-lg me-1"></i>Crear tarea
-                            </a>
+                            <a href="/tasks/create/" class="btn btn-hv-primary btn-sm px-4 py-2 fw-semibold">Create Task</a>
                         </div>
                     </div>
                 {% endfor %}

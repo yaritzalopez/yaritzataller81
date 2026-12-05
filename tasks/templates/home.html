@@ -3,74 +3,70 @@
 <main class="container py-5">
     <div class="row justify-content-center py-2">
         <div class="col-lg-10">
-            <section class="card card-fem p-4 p-md-5">
+            <section class="card card-hv p-4 p-md-5 animate__animated animate__fadeIn">
                 <div class="row align-items-center g-4">
-                    <div class="col-lg-8 text-center text-lg-start">
-                        <div class="mb-3 animate__animated animate__fadeInDown">
-                            <span class="badge rounded-pill px-3 py-2 fw-semibold" style="background-color: var(--brand-blush); color: var(--brand-primary-dark);">
-                                <i class="bi bi-flower1 icon-soft-float me-1"></i>Agenda &amp; Productividad &middot; tareas81
-                            </span>
-                        </div>
+                    <div class="col-lg-8">
+                        <p class="text-uppercase small fw-bold mb-2" style="color: var(--hv-crimson); letter-spacing: 1px;">
+                            Registro y Seguimiento &middot; tareas81
+                        </p>
 
                         {% if user.is_authenticated %}
-                            <h1 class="display-5 fw-bold mb-3 animate__animated animate__fadeInUp" style="color: var(--text-main);">
-                                ¡Qué alegría verte de nuevo, <span class="font-editorial fst-italic" style="color: var(--brand-primary);">{{ user.username }}</span>!
+                            <h1 class="h2 fw-bold mb-3">
+                                Bienvenido, {{ user.username }}
                             </h1>
-                            <p class="lead mb-4 animate__animated animate__fadeInUp" style="color: var(--text-muted-fem); animation-delay: 0.12s;">
-                                Tu espacio en <strong>tareas81</strong> está listo para acompañarte hoy: revisa tus pendientes, resalta lo importante y celebra cada meta completada.
+                            <p class="lead mb-4" style="color: var(--hv-muted);">
+                                Consulte sus actividades pendientes, actualice prioridades y registre las tareas completadas en un entorno claro y estructurado.
                             </p>
-
-                            <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 animate__animated animate__fadeInUp" style="animation-delay: 0.22s;">
-                                <a class="btn btn-fem-primary btn-lg px-4 rounded-pill fw-semibold" href="{% url 'tasks' %}">
-                                    <i class="bi bi-list-stars me-2"></i>Ver mis tareas pendientes
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-hv-primary px-4 py-2 fw-semibold" href="{% url 'tasks' %}">
+                                    Ver tareas pendientes
                                 </a>
-                                <a class="btn btn-fem-outline btn-lg px-4 rounded-pill fw-semibold" href="/tasks/create/">
-                                    <i class="bi bi-plus-circle me-2"></i>Crear nueva tarea
+                                <a class="btn btn-hv-outline px-4 py-2 fw-semibold" href="/tasks/create/">
+                                    Registrar tarea
                                 </a>
                             </div>
                         {% else %}
-                            <h1 class="display-5 fw-bold mb-3 animate__animated animate__fadeInUp" style="color: var(--text-main);">
-                                Bienvenida a <span class="font-editorial fst-italic" style="color: var(--brand-primary);">tareas81</span>
+                            <h1 class="h2 fw-bold mb-3">
+                                Bienvenido a tareas81
                             </h1>
-                            <p class="lead mb-4 animate__animated animate__fadeInUp" style="color: var(--text-muted-fem); animation-delay: 0.12s;">
-                                Un rincón ordenado, sereno y práctico para planificar tus pendientes diarios, priorizar lo esencial y avanzar a tu ritmo.
+                            <p class="lead mb-4" style="color: var(--hv-muted);">
+                                Plataforma de organización para administrar tareas pendientes, marcar prioridades y mantener un historial ordenado de avances.
                             </p>
-
-                            <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 animate__animated animate__fadeInUp" style="animation-delay: 0.22s;">
-                                <a class="btn btn-fem-primary btn-lg px-4 rounded-pill fw-semibold" href="/signup/">
-                                    <i class="bi bi-person-plus me-2"></i>Comenzar ahora
+                            <div class="d-flex flex-wrap gap-2">
+                                <a class="btn btn-hv-primary px-4 py-2 fw-semibold" href="/signin/">
+                                    Iniciar sesión
                                 </a>
-                                <a class="btn btn-fem-outline btn-lg px-4 rounded-pill fw-semibold" href="/signin/">
-                                    <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión
+                                <a class="btn btn-hv-outline px-4 py-2 fw-semibold" href="/signup/">
+                                    Crear cuenta
                                 </a>
                             </div>
                         {% endif %}
                     </div>
 
-                    <div class="col-lg-4 animate__animated animate__fadeInRight" style="animation-delay: 0.26s;">
-                        <div class="rounded-4 p-4" style="background-color: var(--brand-soft); border: 1px solid var(--border-soft);">
-                            <h2 class="h6 text-uppercase fw-bold mb-3" style="color: var(--brand-primary-dark); letter-spacing: 0.6px;">
-                                <i class="bi bi-bookmark-heart me-1"></i>Accesos rápidos
+                    <div class="col-lg-4">
+                        <div class="p-4" style="background-color: var(--hv-paper); border: 1px solid var(--hv-border); border-radius: 2px;">
+                            <h2 class="h6 text-uppercase fw-bold mb-3 pb-2 border-bottom" style="color: var(--hv-ink); border-color: var(--hv-border) !important; letter-spacing: 0.6px;">
+                                Índice rápido
                             </h2>
-                            <div class="d-grid gap-2">
-                                {% if user.is_authenticated %}
-                                    <a href="{% url 'tasks' %}" class="btn bg-white border text-start py-2 px-3 rounded-3 fw-medium quick-action-btn" style="color: var(--text-main); border-color: var(--border-soft) !important;">
-                                        <i class="bi bi-hourglass-split me-2" style="color: var(--brand-primary);"></i>Tareas pendientes
+                            {% if user.is_authenticated %}
+                                <div class="d-grid gap-2">
+                                    <a href="{% url 'tasks' %}" class="btn btn-light border text-start py-2 px-3 fw-medium" style="border-radius: 2px; border-color: var(--hv-border) !important;">
+                                        <i class="bi bi-clock me-2" style="color: var(--hv-crimson);"></i>Tareas pendientes
                                     </a>
-                                    <a href="{% url 'tasks_completed' %}" class="btn bg-white border text-start py-2 px-3 rounded-3 fw-medium quick-action-btn" style="color: var(--text-main); border-color: var(--border-soft) !important;">
-                                        <i class="bi bi-check2-circle text-success me-2"></i>Tareas completadas
+                                    <a href="{% url 'tasks_completed' %}" class="btn btn-light border text-start py-2 px-3 fw-medium" style="border-radius: 2px; border-color: var(--hv-border) !important;">
+                                        <i class="bi bi-check2-square me-2" style="color: var(--hv-accent-gold);"></i>Tareas completadas
                                     </a>
-                                    <a href="/tasks/create/" class="btn bg-white border text-start py-2 px-3 rounded-3 fw-medium quick-action-btn" style="color: var(--text-main); border-color: var(--border-soft) !important;">
-                                        <i class="bi bi-plus-lg me-2" style="color: var(--brand-primary);"></i>Agregar tarea
+                                    <a href="/tasks/create/" class="btn btn-light border text-start py-2 px-3 fw-medium" style="border-radius: 2px; border-color: var(--hv-border) !important;">
+                                        <i class="bi bi-plus-square me-2" style="color: var(--hv-crimson);"></i>Nueva tarea
                                     </a>
-                                {% else %}
-                                    <div class="small" style="color: var(--text-muted-fem);">
-                                        <p class="mb-2"><i class="bi bi-check2-circle me-2" style="color: var(--brand-primary);"></i>Seguimiento claro de pendientes y logros</p>
-                                        <p class="mb-2"><i class="bi bi-star-fill me-2" style="color: #e0578d;"></i>Destaca tus tareas más importantes</p>
-                                        <p class="mb-0"><i class="bi bi-calendar2-heart me-2" style="color: var(--brand-primary);"></i>Edición rápida y registro de fecha</p>
-                                    </div>
-                                {% endif %}
-                            </div>
+                                </div>
+                            {% else %}
+                                <ul class="list-unstyled small mb-0" style="color: var(--hv-muted);">
+                                    <li class="mb-2"><i class="bi bi-dot me-1"></i>Control de tareas pendientes y completadas</li>
+                                    <li class="mb-2"><i class="bi bi-dot me-1"></i>Identificación de tareas prioritarias</li>
+                                    <li class="mb-0"><i class="bi bi-dot me-1"></i>Edición, cierre y eliminación directa</li>
+                                </ul>
+                            {% endif %}
                         </div>
                     </div>
                 </div>

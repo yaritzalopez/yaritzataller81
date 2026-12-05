@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>tareas81</title>
 
-    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <!-- Google Fonts: Libre Baskerville (clásica académica) & Source Sans 3 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5.3.8 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -25,163 +25,128 @@
 
     <style>
         :root {
-            --brand-primary: #b83b6f;
-            --brand-primary-dark: #8e2752;
-            --brand-accent: #e07a9f;
-            --brand-soft: #fdf2f6;
-            --brand-blush: #fce7f0;
-            --surface-bg: #faf7f9;
-            --surface-card: #ffffff;
-            --text-main: #2b1e28;
-            --text-muted-fem: #6e5a68;
-            --border-soft: #f0dfe7;
+            --hv-crimson: #A51C30;
+            --hv-crimson-dark: #7D1322;
+            --hv-ink: #1E1E1E;
+            --hv-muted: #555555;
+            --hv-paper: #FAF9F6;
+            --hv-surface: #FFFFFF;
+            --hv-border: #DCD7CE;
+            --hv-accent-gold: #8C734B;
         }
 
         body {
-            background: radial-gradient(circle at top right, #fceef4 0%, var(--surface-bg) 48%, #f6eff4 100%);
-            color: var(--text-main);
-            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--hv-paper);
+            color: var(--hv-ink);
+            font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
         }
 
-        .font-editorial {
-            font-family: 'Playfair Display', Georgia, serif;
+        h1, h2, h3, .font-serif-hv, .navbar-brand {
+            font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
         }
 
-        /* Barra superior elegante en tono ciruela/vino profundo */
-        .navbar-fem {
-            background: linear-gradient(120deg, #3b1729 0%, #5c223e 55%, #7c2d52 100%);
-            box-shadow: 0 6px 24px rgba(59, 23, 41, 0.16);
-            backdrop-filter: blur(8px);
+        /* Barra superior sobria estilo institucional */
+        .navbar-hv {
+            background-color: var(--hv-crimson);
+            border-bottom: 3px solid var(--hv-crimson-dark);
+            box-shadow: 0 2px 10px rgba(30, 30, 30, 0.12);
         }
 
         .navbar-brand {
             font-weight: 700;
+            font-size: 1.2rem;
             letter-spacing: 0.4px;
-            font-size: 1.3rem;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            color: #FFFFFF !important;
+            transition: opacity 0.2s ease;
         }
 
         .navbar-brand:hover {
-            transform: translateY(-1px) scale(1.02);
-        }
-
-        .brand-mark {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #f497b6 0%, #e0578d 100%);
-            color: #2b101d;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(244, 151, 182, 0.35);
+            opacity: 0.92;
         }
 
         .nav-link {
-            color: rgba(255, 245, 250, 0.88) !important;
+            color: rgba(255, 255, 255, 0.9) !important;
             font-weight: 500;
-            border-radius: 999px;
-            padding: 0.45rem 0.85rem !important;
-            transition: color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.75rem !important;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease;
         }
 
         .nav-link:hover {
-            color: #ffffff !important;
-            background-color: rgba(255, 255, 255, 0.12);
-            transform: translateY(-1px);
+            color: #FFFFFF !important;
+            border-bottom-color: #F3D5A5;
         }
 
-        /* Botones principales y secundarios */
-        .btn-fem-primary {
-            background: linear-gradient(135deg, var(--brand-primary) 0%, #d14981 100%);
-            border: none;
-            color: #ffffff;
-            box-shadow: 0 6px 18px rgba(184, 59, 111, 0.25);
+        .btn-hv-primary {
+            background-color: var(--hv-crimson);
+            border: 1px solid var(--hv-crimson);
+            color: #FFFFFF;
+            border-radius: 2px;
         }
 
-        .btn-fem-primary:hover,
-        .btn-fem-primary:focus {
-            background: linear-gradient(135deg, var(--brand-primary-dark) 0%, var(--brand-primary) 100%);
-            color: #ffffff;
-            box-shadow: 0 10px 24px rgba(184, 59, 111, 0.34);
+        .btn-hv-primary:hover,
+        .btn-hv-primary:focus {
+            background-color: var(--hv-crimson-dark);
+            border-color: var(--hv-crimson-dark);
+            color: #FFFFFF;
         }
 
-        .btn-fem-outline {
-            border: 1.5px solid #d9a7bc;
-            color: var(--brand-primary-dark);
-            background-color: #ffffff;
+        .btn-hv-outline {
+            background-color: transparent;
+            border: 1px solid var(--hv-ink);
+            color: var(--hv-ink);
+            border-radius: 2px;
         }
 
-        .btn-fem-outline:hover {
-            background-color: var(--brand-soft);
-            border-color: var(--brand-primary);
-            color: var(--brand-primary-dark);
+        .btn-hv-outline:hover {
+            background-color: var(--hv-ink);
+            color: #FFFFFF;
         }
 
         .btn {
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
 
         .btn:hover {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        /* Animación suave de entrada para contenedores y tarjetas */
-        @keyframes appFadeSlideUp {
+        @keyframes hvFadeIn {
             from {
                 opacity: 0;
-                transform: translateY(20px) scale(0.99);
+                transform: translateY(10px);
             }
             to {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translateY(0);
             }
         }
 
-        .page-transition-wrap {
-            animation: appFadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        .page-fade {
+            animation: hvFadeIn 0.35s ease-out both;
         }
 
-        .card-fem {
-            border: 1px solid var(--border-soft);
-            border-radius: 1.25rem;
-            box-shadow: 0 14px 36px rgba(92, 34, 62, 0.07);
-            background-color: var(--surface-card);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        .card-hv {
+            background-color: var(--hv-surface);
+            border: 1px solid var(--hv-border);
+            border-top: 4px solid var(--hv-crimson);
+            border-radius: 2px;
+            box-shadow: 0 4px 18px rgba(30, 30, 30, 0.05);
         }
 
-        .card-fem:hover {
-            box-shadow: 0 18px 42px rgba(92, 34, 62, 0.1);
-        }
-
-        /* Flotación delicada para insignias e iconos */
-        @keyframes softFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-4px) rotate(3deg); }
-        }
-
-        .icon-soft-float {
-            display: inline-block;
-            animation: softFloat 3.4s ease-in-out infinite;
-        }
-
-        /* Formularios Django (form.as_p) estilizados */
+        /* Formularios Django (form.as_p) */
         .django-form p {
-            margin-bottom: 1.15rem;
+            margin-bottom: 1rem;
         }
 
         .django-form label {
             font-weight: 600;
-            margin-bottom: 0.45rem;
-            color: var(--text-main);
+            margin-bottom: 0.35rem;
+            color: var(--hv-ink);
             display: block;
             font-size: 0.92rem;
         }
@@ -190,106 +155,64 @@
         .django-form textarea,
         .django-form select {
             width: 100%;
-            padding: 0.7rem 0.95rem;
-            border: 1.5px solid #e6cfd9;
-            border-radius: 0.75rem;
-            background-color: #fffafd;
-            color: var(--text-main);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid #BDB6AA;
+            border-radius: 2px;
+            background-color: #FFFFFF;
+            color: var(--hv-ink);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .django-form input[type="text"]:focus,
         .django-form textarea:focus,
         .django-form select:focus {
             outline: none;
-            border-color: var(--brand-primary);
-            background-color: #ffffff;
-            box-shadow: 0 0 0 0.22rem rgba(184, 59, 111, 0.15);
+            border-color: var(--hv-crimson);
+            box-shadow: 0 0 0 0.15rem rgba(165, 28, 48, 0.15);
         }
 
         .django-form input[type="checkbox"] {
-            width: 1.15rem;
-            height: 1.15rem;
-            margin-right: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.45rem;
             vertical-align: middle;
-            accent-color: var(--brand-primary);
-            cursor: pointer;
+            accent-color: var(--hv-crimson);
         }
 
-        /* Tarjetas de tareas con animación escalonada */
-        @keyframes taskCardEnter {
-            from {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* Tarjetas de tareas con animación sobria */
+        .task-row-card {
+            background-color: var(--hv-surface);
+            border: 1px solid var(--hv-border);
+            border-left: 4px solid #8C734B;
+            border-radius: 2px !important;
+            margin-bottom: 0.75rem;
+            animation: hvFadeIn 0.35s ease-out both;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
         }
 
-        .task-item-card {
-            border: 1px solid var(--border-soft);
-            border-left: 4px solid #e598b6;
-            border-radius: 1rem !important;
-            margin-bottom: 0.9rem;
-            background-color: #ffffff;
-            animation: taskCardEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+        .task-row-card.task-priority {
+            border-left-color: var(--hv-crimson);
         }
 
-        .task-item-card.task-important {
-            border-left-color: #c22567;
-            background: linear-gradient(90deg, #fff6fa 0%, #ffffff 28%);
+        .task-row-card:hover {
+            border-color: var(--hv-crimson);
+            box-shadow: 0 4px 14px rgba(30, 30, 30, 0.08);
+            transform: translateX(2px);
         }
 
-        .task-item-card:hover {
-            transform: translateY(-3px) translateX(3px);
-            box-shadow: 0 12px 26px rgba(92, 34, 62, 0.11);
-            border-color: #df9cb8;
-        }
-
-        /* Escalonamiento fluido en la lista de tareas */
-        .task-item-card:nth-child(1) { animation-delay: 0.04s; }
-        .task-item-card:nth-child(2) { animation-delay: 0.09s; }
-        .task-item-card:nth-child(3) { animation-delay: 0.14s; }
-        .task-item-card:nth-child(4) { animation-delay: 0.19s; }
-        .task-item-card:nth-child(5) { animation-delay: 0.24s; }
-        .task-item-card:nth-child(n+6) { animation-delay: 0.28s; }
-
-        .quick-action-btn {
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .quick-action-btn:hover {
-            transform: translateX(5px);
-            border-color: var(--brand-accent) !important;
-            background-color: var(--brand-soft) !important;
-        }
-
-        .footer-fem {
-            background-color: rgba(255, 255, 255, 0.85);
-            border-top: 1px solid var(--border-soft);
-            color: var(--text-muted-fem);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
+        .footer-hv {
+            background-color: #EFECE6;
+            border-top: 1px solid var(--hv-border);
+            color: var(--hv-muted);
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark navbar-fem py-3 sticky-top">
+<nav class="navbar navbar-expand-lg navbar-dark navbar-hv py-2 sticky-top">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-            <span class="brand-mark">
-                <i class="bi bi-stars fs-6"></i>
-            </span>
+            <i class="bi bi-columns-gap"></i>
             <span>tareas81</span>
         </a>
 
@@ -301,66 +224,51 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-
                 <li class="nav-item">
-                    <a class="nav-link" href="/">
-                        <i class="bi bi-house-heart me-1"></i>Inicio
-                    </a>
+                    <a class="nav-link" href="/">Inicio</a>
                 </li>
 
                 {% if user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'tasks' %}">
-                            <i class="bi bi-journal-check me-1"></i>Pendientes
+                        <a class="nav-link" href="{% url 'tasks' %}">Pendientes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'tasks_completed' %}">Completadas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm px-3 py-1 fw-semibold ms-lg-2" style="border-radius: 2px; color: var(--hv-crimson);" href="/tasks/create/">
+                            Nueva tarea
                         </a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'tasks_completed' %}">
-                            <i class="bi bi-patch-check me-1"></i>Completadas
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="btn btn-fem-primary btn-sm px-3 py-2 rounded-pill fw-semibold ms-lg-2" href="/tasks/create/">
-                            <i class="bi bi-plus-lg me-1"></i>Nueva tarea
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link ms-lg-2 px-3" href="/logout">
-                            <i class="bi bi-box-arrow-right me-1"></i>Salir
-                        </a>
+                        <a class="nav-link ms-lg-1" href="/logout">Salir</a>
                     </li>
                 {% else %}
                     <li class="nav-item">
                         <a class="nav-link" href="/signin">Iniciar sesión</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="btn btn-fem-primary btn-sm px-4 py-2 rounded-pill fw-semibold ms-lg-2" href="/signup">
-                            Crear cuenta
+                        <a class="btn btn-light btn-sm px-3 py-1 fw-semibold ms-lg-2" style="border-radius: 2px; color: var(--hv-crimson);" href="/signup">
+                            Registrarse
                         </a>
                     </li>
                 {% endif %}
-
             </ul>
         </div>
     </div>
 </nav>
 
-<div class="flex-grow-1 page-transition-wrap">
+<div class="flex-grow-1 page-fade">
     {% block content %}
     {% endblock %}
 </div>
 
-<footer class="footer-fem text-center py-4 mt-5 small">
+<footer class="footer-hv text-center py-3 mt-5 small">
     <div class="container">
-        <span><strong>tareas81</strong> &bull; Espacio elegante para organizar tu día con claridad</span>
+        <span>tareas81 &mdash; Sistema de Gestión de Tareas</span>
     </div>
 </footer>
 
-<!-- Bootstrap JS Bundle -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
