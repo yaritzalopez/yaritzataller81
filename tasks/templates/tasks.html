@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 pb-3 border-bottom gap-3">
+                <div>
+                    <h1 class="h2 fw-bold text-dark mb-1">{{tipopagina}}</h1>
+                    <p class="text-muted small mb-0">Haz clic en cualquier tarea para editarla, completarla o eliminarla</p>
+                </div>
+                <a href="/tasks/create/" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
+                    <i class="bi bi-plus-lg me-1"></i>New Task
+                </a>
+            </div>
+
+            <div class="list-group list-group-flush">
+                {% for task in tasks %}
+                    <a class="list-group-item list-group-item-action task-card-item p-4" href="{% url 'task_detail' task.id %}">
+                        <header class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                {% if task.important %}
+                                    <h2 class="h5 fw-bold text-success mb-0">
+                                        <i class="bi bi-star-fill text-warning me-1"></i>{{task.title}}
+                                    </h2>
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">
+                                        Important
+                                    </span>
+                                {% else %}
+                                    <h2 class="h5 fw-bold text-dark mb-0">{{task.title}}</h2>
+                                {% endif %}
+                            </div>
+
+                            <span class="badge bg-light text-secondary border rounded-pill px-3 py-2">
+                                <i class="bi bi-person-circle me-1"></i>{{task.user.username}}
+                            </span>
+                        </header>
+
+                        {% if task.description %}
+                            <p class="text-secondary mb-3">{{task.description}}</p>
+                        {% endif %}
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center small text-muted pt-2 border-top">
+                            <span>
+                                {% if task.important %}
+                                    <i class="bi bi-flag-fill text-success me-1"></i>Prioridad alta
+                                {% else %}
+                                    <i class="bi bi-flag me-1"></i>Prioridad normal
+                                {% endif %}
+                            </span>
+
+                            {% if task.datecompleted %}
+                                <span class="text-success fw-medium">
+                                    <i class="bi bi-calendar-check me-1"></i>{{task.datecompleted|date:'M j Y:i'}}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </a>
+                {% empty %}
+                    <div class="card card-modern p-5 text-center">
+                        <i class="bi bi-inbox fs-1 text-muted mb-2"></i>
+                        <h3 class="h5 fw-semibold text-dark">No hay tareas registradas aquí</h3>
+                        <p class="text-muted small mb-3">Crea una nueva tarea para empezar a organizar tu flujo de trabajo.</p>
+                        <div>
+                            <a href="/tasks/create/" class="btn btn-primary btn-sm rounded-pill px-4">Create Task</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

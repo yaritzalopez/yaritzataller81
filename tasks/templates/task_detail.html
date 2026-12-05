@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card card-modern p-4 p-md-5 django-form">
+                <div class="mb-4 pb-2 border-bottom">
+                    <span class="badge bg-secondary-subtle text-secondary mb-2">Detalle de tarea</span>
+                    <h1 class="h3 fw-bold text-dark mb-0">{{task.title}}</h1>
+                </div>
+
+                {% if error %}
+                    <div class="alert alert-danger py-2 px-3 small d-flex align-items-center" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div>{{error}}</div>
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+                    {{form.as_p}}
+                    <button class="btn btn-primary w-100 py-2 rounded-pill fw-semibold shadow-sm mt-2">
+                        <i class="bi bi-arrow-repeat me-1"></i>Update
+                    </button>
+                </form>
+
+                <hr class="my-4 text-muted">
+
+                <div class="d-flex flex-wrap gap-2 justify-content-between">
+                    <form action="{% url 'complete_task' task.id %}" method="POST" class="flex-grow-1">
+                        {% csrf_token %}
+                        <button class="btn btn-success w-100 py-2 rounded-pill fw-semibold">
+                            <i class="bi bi-check2-circle me-1"></i>Complete
+                        </button>
+                    </form>
+
+                    <form action="{% url 'delete_task' task.id %}" method="POST" class="flex-grow-1">
+                        {% csrf_token %}
+                        <button class="btn btn-outline-danger w-100 py-2 rounded-pill fw-semibold">
+                            <i class="bi bi-trash3 me-1"></i>Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

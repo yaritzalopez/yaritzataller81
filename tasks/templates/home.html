@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <div class="row justify-content-center py-3">
+        <div class="col-lg-10">
+            <section class="card card-modern p-4 p-md-5 border-0">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8 text-center text-lg-start">
+                        <div class="mb-3 animate__animated animate__fadeInDown">
+                            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-semibold">
+                                <i class="bi bi-sparkles icon-float me-1"></i>Panel de Gestión de Tareas
+                            </span>
+                        </div>
+
+                        {% if user.is_authenticated %}
+                            <h1 class="display-5 fw-bold text-dark mb-3 animate__animated animate__fadeInUp">
+                                ¡Bienvenido de nuevo, <span class="text-primary">{{ user.username }}</span>!
+                            </h1>
+                            <p class="lead text-secondary mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                                Organiza tus prioridades diarias, haz seguimiento de tus pendientes y marca tus avances en un espacio claro y rápido.
+                            </p>
+
+                            <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                                <a class="btn btn-primary btn-lg px-4 rounded-pill fw-semibold shadow-sm" href="{% url 'tasks' %}">
+                                    <i class="bi bi-list-task me-2"></i>Ver tareas pendientes
+                                </a>
+                                <a class="btn btn-outline-dark btn-lg px-4 rounded-pill fw-semibold" href="/tasks/create/">
+                                    <i class="bi bi-plus-circle me-2"></i>Nueva tarea
+                                </a>
+                            </div>
+                        {% else %}
+                            <h1 class="display-5 fw-bold text-dark mb-3 animate__animated animate__fadeInUp">
+                                ¡Bienvenido a <span class="text-primary">TaskFlow</span>!
+                            </h1>
+                            <p class="lead text-secondary mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                                Gestiona tus tareas pendientes, destaca las más importantes y mantén el control de tu productividad desde cualquier lugar.
+                            </p>
+
+                            <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                                <a class="btn btn-primary btn-lg px-4 rounded-pill fw-semibold shadow-sm" href="/signup/">
+                                    <i class="bi bi-person-plus me-2"></i>Crear cuenta
+                                </a>
+                                <a class="btn btn-outline-dark btn-lg px-4 rounded-pill fw-semibold" href="/signin/">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-lg-4 animate__animated animate__fadeInRight" style="animation-delay: 0.25s;">
+                        <div class="bg-light rounded-4 p-4 border">
+                            <h2 class="h6 text-uppercase text-muted fw-bold mb-3">Accesos rápidos</h2>
+                            <div class="d-grid gap-2">
+                                {% if user.is_authenticated %}
+                                    <a href="{% url 'tasks' %}" class="btn bg-white border text-start py-2 px-3 rounded-3 text-dark fw-medium quick-link-item">
+                                        <i class="bi bi-hourglass-split text-primary me-2"></i>Tasks Pending
+                                    </a>
+                                    <a href="{% url 'tasks_completed' %}" class="btn bg-white border text-start py-2 px-3 rounded-3 text-dark fw-medium quick-link-item">
+                                        <i class="bi bi-check2-circle text-success me-2"></i>Tasks Completed
+                                    </a>
+                                    <a href="/tasks/create/" class="btn bg-white border text-start py-2 px-3 rounded-3 text-dark fw-medium quick-link-item">
+                                        <i class="bi bi-plus-lg text-info me-2"></i>Create Task
+                                    </a>
+                                {% else %}
+                                    <div class="small text-muted">
+                                        <p class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Tareas pendientes y completadas</p>
+                                        <p class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Marcado de tareas importantes</p>
+                                        <p class="mb-0"><i class="bi bi-check2 text-success me-1"></i> Edición y control rápido</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}
