@@ -4,141 +4,125 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tareas81</title>
+    <title>tareas81 | Aula Virtual de Tareas</title>
 
-    <!-- Google Fonts: Libre Baskerville (clásica académica) & Source Sans 3 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Bootstrap 5.3.8 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet"
           integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
           crossorigin="anonymous">
-
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
     <style>
         :root {
-            --hv-crimson: #A51C30;
-            --hv-crimson-dark: #7D1322;
-            --hv-ink: #1E1E1E;
-            --hv-muted: #555555;
-            --hv-paper: #FAF9F6;
-            --hv-surface: #FFFFFF;
-            --hv-border: #DCD7CE;
-            --hv-accent-gold: #8C734B;
+            --mdl-primary: #0F6CBF;
+            --mdl-primary-dark: #0A4F8C;
+            --mdl-accent: #F98012;
+            --mdl-bg: #F2F4F7;
+            --mdl-surface: #FFFFFF;
+            --mdl-border: #DEE2E6;
+            --mdl-text: #1D2125;
+            --mdl-muted: #5C6670;
         }
 
         body {
-            background-color: var(--hv-paper);
-            color: var(--hv-ink);
-            font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--mdl-bg);
+            color: var(--mdl-text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
-        h1, h2, h3, .font-serif-hv, .navbar-brand {
-            font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
-        }
-
-        /* Barra superior sobria estilo institucional */
-        .navbar-hv {
-            background-color: var(--hv-crimson);
-            border-bottom: 3px solid var(--hv-crimson-dark);
-            box-shadow: 0 2px 10px rgba(30, 30, 30, 0.12);
+        /* Barra superior limpia estilo Moodle */
+        .navbar-moodle {
+            background-color: var(--mdl-surface);
+            border-bottom: 1px solid var(--mdl-border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
         }
 
         .navbar-brand {
             font-weight: 700;
-            font-size: 1.2rem;
-            letter-spacing: 0.4px;
-            color: #FFFFFF !important;
-            transition: opacity 0.2s ease;
+            font-size: 1.15rem;
+            color: var(--mdl-text) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
         }
 
-        .navbar-brand:hover {
-            opacity: 0.92;
+        .brand-badge-mdl {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background-color: var(--mdl-accent);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
         }
 
         .nav-link {
-            color: rgba(255, 255, 255, 0.9) !important;
+            color: var(--mdl-text) !important;
             font-weight: 500;
-            font-size: 0.95rem;
-            padding: 0.4rem 0.75rem !important;
-            border-bottom: 2px solid transparent;
-            transition: border-color 0.2s ease, color 0.2s ease;
+            font-size: 0.93rem;
+            padding: 0.5rem 0.85rem !important;
+            border-radius: 6px;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
         .nav-link:hover {
-            color: #FFFFFF !important;
-            border-bottom-color: #F3D5A5;
+            background-color: #EBF3FA;
+            color: var(--mdl-primary) !important;
         }
 
-        .btn-hv-primary {
-            background-color: var(--hv-crimson);
-            border: 1px solid var(--hv-crimson);
+        .btn-mdl-primary {
+            background-color: var(--mdl-primary);
+            border: 1px solid var(--mdl-primary);
             color: #FFFFFF;
-            border-radius: 2px;
+            border-radius: 6px;
+            font-weight: 500;
         }
 
-        .btn-hv-primary:hover,
-        .btn-hv-primary:focus {
-            background-color: var(--hv-crimson-dark);
-            border-color: var(--hv-crimson-dark);
-            color: #FFFFFF;
-        }
-
-        .btn-hv-outline {
-            background-color: transparent;
-            border: 1px solid var(--hv-ink);
-            color: var(--hv-ink);
-            border-radius: 2px;
-        }
-
-        .btn-hv-outline:hover {
-            background-color: var(--hv-ink);
+        .btn-mdl-primary:hover {
+            background-color: var(--mdl-primary-dark);
+            border-color: var(--mdl-primary-dark);
             color: #FFFFFF;
         }
 
-        .btn {
-            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        .btn-mdl-outline {
+            background-color: #FFFFFF;
+            border: 1px solid var(--mdl-border);
+            color: var(--mdl-text);
+            border-radius: 6px;
+            font-weight: 500;
         }
 
-        .btn:hover {
-            transform: translateY(-1px);
+        .btn-mdl-outline:hover {
+            background-color: #F8F9FA;
+            border-color: #ADB5BD;
+            color: var(--mdl-text);
         }
 
-        @keyframes hvFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* Bloques y tarjetas tipo Moodle */
+        .mdl-card {
+            background-color: var(--mdl-surface);
+            border: 1px solid var(--mdl-border);
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
 
-        .page-fade {
-            animation: hvFadeIn 0.35s ease-out both;
+        .mdl-block-header {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--mdl-muted);
+            padding-bottom: 0.65rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--mdl-border);
         }
 
-        .card-hv {
-            background-color: var(--hv-surface);
-            border: 1px solid var(--hv-border);
-            border-top: 4px solid var(--hv-crimson);
-            border-radius: 2px;
-            box-shadow: 0 4px 18px rgba(30, 30, 30, 0.05);
-        }
-
-        /* Formularios Django (form.as_p) */
+        /* Formularios Django */
         .django-form p {
             margin-bottom: 1rem;
         }
@@ -146,9 +130,9 @@
         .django-form label {
             font-weight: 600;
             margin-bottom: 0.35rem;
-            color: var(--hv-ink);
+            color: var(--mdl-text);
             display: block;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
         }
 
         .django-form input[type="text"],
@@ -156,19 +140,18 @@
         .django-form select {
             width: 100%;
             padding: 0.55rem 0.75rem;
-            border: 1px solid #BDB6AA;
-            border-radius: 2px;
+            border: 1px solid #CED4DA;
+            border-radius: 6px;
             background-color: #FFFFFF;
-            color: var(--hv-ink);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            color: var(--mdl-text);
         }
 
         .django-form input[type="text"]:focus,
         .django-form textarea:focus,
         .django-form select:focus {
             outline: none;
-            border-color: var(--hv-crimson);
-            box-shadow: 0 0 0 0.15rem rgba(165, 28, 48, 0.15);
+            border-color: var(--mdl-primary);
+            box-shadow: 0 0 0 0.18rem rgba(15, 108, 191, 0.16);
         }
 
         .django-form input[type="checkbox"] {
@@ -176,79 +159,77 @@
             height: 1rem;
             margin-right: 0.45rem;
             vertical-align: middle;
-            accent-color: var(--hv-crimson);
+            accent-color: var(--mdl-primary);
         }
 
-        /* Tarjetas de tareas con animación sobria */
+        /* Ítems de tareas tipo actividad Moodle */
         .task-row-card {
-            background-color: var(--hv-surface);
-            border: 1px solid var(--hv-border);
-            border-left: 4px solid #8C734B;
-            border-radius: 2px !important;
+            background-color: var(--mdl-surface);
+            border: 1px solid var(--mdl-border);
+            border-left: 4px solid var(--mdl-primary);
+            border-radius: 8px !important;
             margin-bottom: 0.75rem;
-            animation: hvFadeIn 0.35s ease-out both;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .task-row-card.task-priority {
-            border-left-color: var(--hv-crimson);
+            border-left-color: var(--mdl-accent);
         }
 
         .task-row-card:hover {
-            border-color: var(--hv-crimson);
-            box-shadow: 0 4px 14px rgba(30, 30, 30, 0.08);
-            transform: translateX(2px);
+            border-color: var(--mdl-primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
         }
 
-        .footer-hv {
-            background-color: #EFECE6;
-            border-top: 1px solid var(--hv-border);
-            color: var(--hv-muted);
+        .footer-mdl {
+            background-color: var(--mdl-surface);
+            border-top: 1px solid var(--mdl-border);
+            color: var(--mdl-muted);
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark navbar-hv py-2 sticky-top">
+<nav class="navbar navbar-expand-lg navbar-light navbar-moodle py-2 sticky-top">
     <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-            <i class="bi bi-columns-gap"></i>
+        <a class="navbar-brand" href="/">
+            <span class="brand-badge-mdl"><i class="bi bi-mortarboard-fill"></i></span>
             <span>tareas81</span>
         </a>
 
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarNav" aria-controls="navbarNav"
                 aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
                 <li class="nav-item">
-                    <a class="nav-link" href="/">Inicio</a>
+                    <a class="nav-link" href="/">Área personal</a>
                 </li>
 
                 {% if user.is_authenticated %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'tasks' %}">Pendientes</a>
+                        <a class="nav-link" href="{% url 'tasks' %}">Mis tareas</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'tasks_completed' %}">Completadas</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="btn btn-light btn-sm px-3 py-1 fw-semibold ms-lg-2" style="border-radius: 2px; color: var(--hv-crimson);" href="/tasks/create/">
-                            Nueva tarea
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-mdl-primary btn-sm px-3 py-1" href="/tasks/create/">
+                            <i class="bi bi-plus-lg me-1"></i>Nueva tarea
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link ms-lg-1" href="/logout">Salir</a>
+                        <a class="nav-link text-danger" href="/logout">Cerrar sesión</a>
                     </li>
                 {% else %}
                     <li class="nav-item">
-                        <a class="nav-link" href="/signin">Iniciar sesión</a>
+                        <a class="nav-link" href="/signin">Acceder</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="btn btn-light btn-sm px-3 py-1 fw-semibold ms-lg-2" style="border-radius: 2px; color: var(--hv-crimson);" href="/signup">
+                    <li class="nav-item ms-lg-1">
+                        <a class="btn btn-mdl-primary btn-sm px-3 py-1" href="/signup">
                             Registrarse
                         </a>
                     </li>
@@ -258,14 +239,14 @@
     </div>
 </nav>
 
-<div class="flex-grow-1 page-fade">
+<div class="flex-grow-1">
     {% block content %}
     {% endblock %}
 </div>
 
-<footer class="footer-hv text-center py-3 mt-5 small">
+<footer class="footer-mdl text-center py-3 mt-5 small">
     <div class="container">
-        <span>tareas81 &mdash; Sistema de Gestión de Tareas</span>
+        <span>tareas81 &middot; Plataforma de Gestión de Actividades</span>
     </div>
 </footer>
 

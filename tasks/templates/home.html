@@ -1,76 +1,99 @@
 {% extends 'base.html' %}
 {% block content %}
-<main class="container py-5">
-    <div class="row justify-content-center py-2">
-        <div class="col-lg-10">
-            <section class="card card-hv p-4 p-md-5 animate__animated animate__fadeIn">
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-8">
-                        <p class="text-uppercase small fw-bold mb-2" style="color: var(--hv-crimson); letter-spacing: 1px;">
-                            Registro y Seguimiento &middot; tareas81
-                        </p>
+<main class="container py-4">
+    <!-- Encabezado de página estilo Moodle -->
+    <div class="mb-4">
+        {% if user.is_authenticated %}
+            <h1 class="h3 fw-bold mb-1">¡Hola, {{ user.username }}! 👋</h1>
+            <p class="text-muted small mb-0">Área personal &middot; Resumen de tus actividades en tareas81</p>
+        {% else %}
+            <h1 class="h3 fw-bold mb-1">Bienvenido a tareas81</h1>
+            <p class="text-muted small mb-0">Entorno minimalista para organizar entregas, pendientes y prioridades</p>
+        {% endif %}
+    </div>
 
-                        {% if user.is_authenticated %}
-                            <h1 class="h2 fw-bold mb-3">
-                                Bienvenido, {{ user.username }}
-                            </h1>
-                            <p class="lead mb-4" style="color: var(--hv-muted);">
-                                Consulte sus actividades pendientes, actualice prioridades y registre las tareas completadas en un entorno claro y estructurado.
-                            </p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a class="btn btn-hv-primary px-4 py-2 fw-semibold" href="{% url 'tasks' %}">
-                                    Ver tareas pendientes
-                                </a>
-                                <a class="btn btn-hv-outline px-4 py-2 fw-semibold" href="/tasks/create/">
-                                    Registrar tarea
-                                </a>
-                            </div>
-                        {% else %}
-                            <h1 class="h2 fw-bold mb-3">
-                                Bienvenido a tareas81
-                            </h1>
-                            <p class="lead mb-4" style="color: var(--hv-muted);">
-                                Plataforma de organización para administrar tareas pendientes, marcar prioridades y mantener un historial ordenado de avances.
-                            </p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <a class="btn btn-hv-primary px-4 py-2 fw-semibold" href="/signin/">
-                                    Iniciar sesión
-                                </a>
-                                <a class="btn btn-hv-outline px-4 py-2 fw-semibold" href="/signup/">
-                                    Crear cuenta
-                                </a>
-                            </div>
-                        {% endif %}
-                    </div>
+    <div class="row g-4">
+        <!-- Columna principal (Vista general) -->
+        <div class="col-lg-8">
+            <section class="mdl-card p-4">
+                <div class="mdl-block-header">Vista general</div>
 
-                    <div class="col-lg-4">
-                        <div class="p-4" style="background-color: var(--hv-paper); border: 1px solid var(--hv-border); border-radius: 2px;">
-                            <h2 class="h6 text-uppercase fw-bold mb-3 pb-2 border-bottom" style="color: var(--hv-ink); border-color: var(--hv-border) !important; letter-spacing: 0.6px;">
-                                Índice rápido
-                            </h2>
-                            {% if user.is_authenticated %}
-                                <div class="d-grid gap-2">
-                                    <a href="{% url 'tasks' %}" class="btn btn-light border text-start py-2 px-3 fw-medium" style="border-radius: 2px; border-color: var(--hv-border) !important;">
-                                        <i class="bi bi-clock me-2" style="color: var(--hv-crimson);"></i>Tareas pendientes
-                                    </a>
-                                    <a href="{% url 'tasks_completed' %}" class="btn btn-light border text-start py-2 px-3 fw-medium" style="border-radius: 2px; border-color: var(--hv-border) !important;">
-                                        <i class="bi bi-check2-square me-2" style="color: var(--hv-accent-gold);"></i>Tareas completadas
-                                    </a>
-                                    <a href="/tasks/create/" class="btn btn-light border text-start py-2 px-3 fw-medium" style="border-radius: 2px; border-color: var(--hv-border) !important;">
-                                        <i class="bi bi-plus-square me-2" style="color: var(--hv-crimson);"></i>Nueva tarea
-                                    </a>
+                {% if user.is_authenticated %}
+                    <p class="mb-4" style="color: var(--mdl-muted);">
+                        Desde aquí puedes consultar tus tareas pendientes, registrar nuevas actividades o revisar el historial de entregas completadas.
+                    </p>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <a href="{% url 'tasks' %}" class="text-decoration-none">
+                                <div class="p-3 border rounded-2 h-100 d-flex align-items-center gap-3 bg-white">
+                                    <div class="rounded-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background-color: #EBF3FA; color: var(--mdl-primary);">
+                                        <i class="bi bi-list-check fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold text-dark">Tareas pendientes</div>
+                                        <div class="small text-muted">Ver actividades activas</div>
+                                    </div>
                                 </div>
-                            {% else %}
-                                <ul class="list-unstyled small mb-0" style="color: var(--hv-muted);">
-                                    <li class="mb-2"><i class="bi bi-dot me-1"></i>Control de tareas pendientes y completadas</li>
-                                    <li class="mb-2"><i class="bi bi-dot me-1"></i>Identificación de tareas prioritarias</li>
-                                    <li class="mb-0"><i class="bi bi-dot me-1"></i>Edición, cierre y eliminación directa</li>
-                                </ul>
-                            {% endif %}
+                            </a>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <a href="{% url 'tasks_completed' %}" class="text-decoration-none">
+                                <div class="p-3 border rounded-2 h-100 d-flex align-items-center gap-3 bg-white">
+                                    <div class="rounded-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background-color: #E8F5E9; color: #2E7D32;">
+                                        <i class="bi bi-check2-circle fs-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold text-dark">Tareas completadas</div>
+                                        <div class="small text-muted">Consultar historial</div>
+                                    </div>
+                                </div>
+                            </a>
                         </div>
                     </div>
-                </div>
+                {% else %}
+                    <p class="mb-4" style="color: var(--mdl-muted);">
+                        Inicia sesión con tu cuenta o regístrate para administrar tus actividades académicas y personales de forma ordenada.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="/signin/" class="btn btn-mdl-primary px-4 py-2">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Acceder
+                        </a>
+                        <a href="/signup/" class="btn btn-mdl-outline px-4 py-2">
+                            <i class="bi bi-person-plus me-1"></i>Crear cuenta nueva
+                        </a>
+                    </div>
+                {% endif %}
             </section>
+        </div>
+
+        <!-- Columna lateral (Bloque de navegación / estado estilo Moodle) -->
+        <div class="col-lg-4">
+            <aside class="mdl-card p-4">
+                <div class="mdl-block-header">Accesos rápidos</div>
+
+                {% if user.is_authenticated %}
+                    <div class="d-grid gap-2">
+                        <a href="/tasks/create/" class="btn btn-mdl-primary text-start py-2 px-3">
+                            <i class="bi bi-plus-circle me-2"></i>Agregar nueva tarea
+                        </a>
+                        <a href="{% url 'tasks' %}" class="btn btn-mdl-outline text-start py-2 px-3">
+                            <i class="bi bi-clock me-2 text-primary"></i>Pendientes
+                        </a>
+                        <a href="{% url 'tasks_completed' %}" class="btn btn-mdl-outline text-start py-2 px-3">
+                            <i class="bi bi-check-square me-2 text-success"></i>Completadas
+                        </a>
+                    </div>
+                {% else %}
+                    <ul class="list-unstyled small mb-0" style="color: var(--mdl-muted);">
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i>Gestión individual por usuario</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i>Marcado de tareas prioritarias</li>
+                        <li class="mb-0"><i class="bi bi-check2 text-primary me-2"></i>Seguimiento de fechas de entrega</li>
+                    </ul>
+                {% endif %}
+            </aside>
         </div>
     </div>
 </main>
